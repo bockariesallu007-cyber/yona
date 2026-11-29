@@ -517,12 +517,11 @@ $("passwordForm").addEventListener("submit", async event => {
     const newPassword = $("newPassword").value;
     const confirmPassword = $("confirmPassword").value;
 
-    if (newPassword.length < 10 || newPassword.length > 128) {
-      throw new Error(
-        "Your new password must contain 10 to 128 characters."
-      );
-    }
-
+   if (newPassword.length < 6 || newPassword.length > 128) {
+  throw new Error(
+    "Your new password must contain 6 to 128 characters."
+  );
+}
     if (newPassword !== confirmPassword) {
       throw new Error("The passwords do not match.");
     }
