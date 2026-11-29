@@ -2142,25 +2142,24 @@ function openYonaPublicSection(sectionKey) {
 
   closeYonaPublicMenu();
 
-  let backButton = target.querySelector(".back-dashboard");
+ let backButton = target.querySelector(".back-dashboard");
 
-  if (!backButton) {
-    backButton = document.createElement("button");
-    backButton.type = "button";
-    backButton.className = "back-dashboard";
-    backButton.textContent = "← Back to Dashboard";
+if (!backButton) {
+  backButton = document.createElement("button");
+  backButton.type = "button";
+  backButton.className = "back-dashboard";
+  backButton.textContent = "← Back to Dashboard";
 
-    backButton.onclick = function () {
-      target.hidden = true;
-      dashboard.hidden = false;
-      history.replaceState(null, "", "#dashboard");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
+  backButton.onclick = function () {
+    target.hidden = true;
+    dashboard.hidden = false;
+    history.replaceState(null, "", "#dashboard");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-    target.prepend(backButton);
-  }
-
-  history.replaceState(null, "", "#" + targetId);
+  target.prepend(backButton);
+}
+  history.pushState(null, "", "#" + targetId);
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -2527,7 +2526,7 @@ if (financeLogoutButton) {
     });
   }
 
-  function openSection(targetId) {
+  function openSection(targetId, updateHistory = true) {
 
     const target = document.getElementById(targetId);
 
@@ -2555,20 +2554,9 @@ if (financeLogoutButton) {
 
     let backButton = section.querySelector(".back-dashboard");
 
-    if (!backButton) {
-
-      backButton = document.createElement("button");
-
-      backButton.type = "button";
-      backButton.className = "back-dashboard";
-      backButton.textContent = "← Back to Dashboard";
-
-      backButton.addEventListener("click", showDashboard);
-
-      section.prepend(backButton);
-    }
-
-    history.replaceState(null, "", "#" + section.id);
+    if (updateHistory) {
+  history.pushState(null, "", "#" + section.id);
+}
 
     window.scrollTo({
       top: 0,
@@ -2578,6 +2566,18 @@ if (financeLogoutButton) {
     return true;
   }
 
+// Handle phone and computer Back / Forward buttons
+window.addEventListener("popstate", function () {
+  const targetId = window.location.hash.substring(1);
+
+  if (!targetId || targetId === "dashboard") {
+    showDashboard();
+    return;
+  }
+
+  openSection(targetId, false);
+});
+  
   // Handle all navigation clicks
   document.addEventListener("click", function (event) {
 
