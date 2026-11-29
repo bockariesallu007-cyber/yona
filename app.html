@@ -6926,12 +6926,11 @@ async function adminSetMemberPassword() {
     return;
   }
 
-  if (newPassword.length < 10 || newPassword.length > 128) {
-    message.textContent = 'Password must contain 10 to 128 characters.';
-    message.className = 'error';
-    return;
-  }
-
+ if (newPassword.length < 6 || newPassword.length > 128) {
+  message.textContent = 'Password must contain 6 to 128 characters.';
+  message.className = 'error';
+  return;
+}
   if (newPassword !== confirmPassword) {
     message.textContent = 'The passwords do not match.';
     message.className = 'error';
