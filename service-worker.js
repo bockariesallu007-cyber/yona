@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "yona-shell-v1";
+const CACHE_NAME = "yona-shell-v2";
 
 const APP_FILES = [
   "/yona/",
@@ -74,7 +74,9 @@ self.addEventListener("fetch", event => {
           return response;
         })
         .catch(async () => {
-          const cached = await caches.match(request);
+          const cached = await caches.match(request, {
+  ignoreSearch: true
+});
           return cached ||
             await caches.match("/yona/app.html") ||
             await caches.match("/yona/index.html");
