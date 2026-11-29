@@ -1,14 +1,14 @@
 {
-  "id": "/yona/yona-public-app",
-  "name": "YONA Public App",
-  "short_name": "YONA Public",
-  "description": "Public information app of the Youths of Ndasei Association — Unity and Development.",
+  "id": "/yona/",
+  "name": "YONA - Youths of Ndasei Association",
+  "short_name": "YONA",
+  "description": "Official public app of the Youths of Ndasei Association. Unity and Development.",
   "start_url": "/yona/member-view.html",
   "scope": "/yona/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#123d73",
+  "theme_color": "#075aaa",
   "icons": [
     {
       "src": "/yona/yona-logo.jpg",
