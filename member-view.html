@@ -696,7 +696,31 @@ footer {
   background: #218c54;
 }
 
+/* YONA APP INSTALL BUTTON */
+.install-app-button {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 22px auto;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #123d73, #075aaa);
+  color: #ffffff;
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(18, 61, 115, 0.18);
+}
 
+.install-app-button:hover {
+  background: #075aaa;
+  transform: translateY(-2px);
+}
+
+.install-app-button[hidden] {
+  display: none !important;
+}
     
   </style>
 </head>
@@ -2594,6 +2618,51 @@ if ("serviceWorker" in navigator) {
       });
   });
 }
+</script>
+
+<!-- YONA APP INSTALLATION -->
+<script>
+let deferredYonaInstall = null;
+
+const installYonaButton = document.getElementById("installYonaApp");
+
+window.addEventListener("beforeinstallprompt", function(event) {
+  event.preventDefault();
+
+  deferredYonaInstall = event;
+
+  if (installYonaButton) {
+    installYonaButton.hidden = false;
+  }
+});
+
+if (installYonaButton) {
+  installYonaButton.addEventListener("click", async function() {
+
+    if (!deferredYonaInstall) {
+      alert("Please use your browser menu to install YONA.");
+      return;
+    }
+
+    deferredYonaInstall.prompt();
+
+    const result = await deferredYonaInstall.userChoice;
+
+    if (result.outcome === "accepted") {
+      installYonaButton.hidden = true;
+    }
+
+    deferredYonaInstall = null;
+  });
+}
+
+window.addEventListener("appinstalled", function() {
+  if (installYonaButton) {
+    installYonaButton.hidden = true;
+  }
+
+  console.log("YONA App successfully installed.");
+});
 </script>
   
 </body>
